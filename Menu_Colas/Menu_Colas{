@@ -1,0 +1,165 @@
+from queue import Queue
+import random
+
+class Colaprograma:
+    def __init__(self):
+        self.cola = Queue()
+        print("Cola creada correctamente")
+
+    def esta_vacia(self):
+        return self.cola.empty()
+
+    def agregar(self,elemento):
+        self.cola.put(elemento)
+        print("Elemento agregado correctamente")
+
+    def eliminar (self,):
+        if self.esta_vacia():
+            print("la cola esta vaica")
+        else:
+            eliminado = self.cola.get()
+            print("Elemento eliminado: ", eliminado)
+    
+    def mostrar_frente(self):
+        if self.esta_vacia():
+            print("la cola esta vacia")
+        else:
+            frente = self.cola.queue[0]
+            print("Frente: ", frente)
+
+    def mostrar_final(self):
+        if self.esta_vacia():
+            print("La cola esta vacia")
+        else:
+         final = self.cola.queue[-1]
+         print("Final: ", final)
+
+
+    def mostrar_cola(self):
+        if self.esta_vacia():
+            print("la cola esta vacia")
+        else:
+            print("Elementos de la cola: ", list(self.cola.queue))
+    
+    def copiar_cola(self):
+        nueva_cola = Queue()
+        for elemento in self.cola.queue:
+            nueva_cola.put(elemento)
+        print("Cola apilada corectamente ")
+        return nueva_cola
+
+       
+    def contar_elementos(self):
+        print("Numero de elementos: ", self.cola.qsize())
+
+    def numero_mayor(self):
+        if self.esta_vacia():
+            print("la cola esta vacia")
+        else:
+            mayor = max(self.cola.queue)
+            print("Numero mayor: ", mayor )
+    
+    def mezclar(self):
+        if self.esta_vacia():
+            print("la cola esta vacia ")
+        else:
+            lista = list(self.cola.queue)
+            random.shuffle(lista)
+            self.cola = Queue()
+            for elemento in lista:
+                self.cola.put(elemento)
+            print("Elementos mezclados correctamente")
+    
+    def destruir(self):
+        self.cola = Queue()
+        print("Cola eliminada correctamente")
+
+def menu():
+    programa = Colaprograma()
+
+    while True:
+        print("\n---------MENU DE OPCIONES---------")
+        print("1. Verificar si esta vacia")
+        print("2. Agregar elemento")
+        print("3. Eliminar elemento")
+        print("4. Mostrar frente ")
+        print("5. Mostrar final")
+        print("6. Mostrar cola ")
+        print("7. copiar cola")
+        print("8. Contar elementos")
+        print("9. Encontrar numero mayor ")
+        print("10. Mezclar elementos")
+        print("11. Destructor")
+        print("12. salir")
+
+        opcion = input("Seleccione una opcion: ")
+        
+        if opcion == "1":
+            print("¿Esta vacia:? ", programa.esta_vacia())
+
+        elif opcion == "2":
+            dato = int(input("ingrese su numero: "))
+            programa.agregar(dato)
+
+        elif opcion == "3":
+            programa.eliminar()
+
+        elif opcion == "4":
+            programa.mostrar_frente()
+
+        elif opcion == "5":
+            programa.mostrar_final()
+        
+        elif opcion == "6":
+            programa.mostrar_cola()
+
+        elif opcion == "7":
+            copia = programa.copiar_cola()
+            print("Nueva cola: ", list(copia.queue))
+
+        elif opcion == "8":
+            programa.contar_elementos()
+
+        elif opcion == "9":
+            programa.numero_mayor()
+        
+        elif opcion == "10":
+            programa.mezclar()
+        
+        elif opcion == "11":
+            programa.destruir()
+        
+        elif opcion  == "12":
+            print("saliendo del programa...")
+            break
+
+        else:
+            print("opcion invalida")
+menu()
+
+
+
+
+
+        
+            
+
+
+
+        
+        
+  
+        
+
+
+
+        
+            
+                        
+
+
+     
+                        
+
+
+      
